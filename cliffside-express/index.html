@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>悬崖速递 - Cliffside Express: Don't Tip!</title>
+  <meta name="description" content="Push a teetering handcart across sky-high wooden cliffside plank roads and keep your fragile cargo from tumbling into the canyon. Native 3D Metal iOS arcade balance game.">
+  <link rel="icon" type="image/png" href="icon.png">
+  <style>
+    :root {
+      --bg-top: #fff6ea;
+      --bg-bottom: #f3e4d2;
+      --card: rgba(255, 252, 247, 0.92);
+      --ink: #2b211a;
+      --muted: #6c5a4c;
+      --accent: #d96b27;
+      --accent-dark: #b85316;
+      --border: rgba(94, 63, 38, 0.14);
+      --shadow: 0 18px 44px rgba(72, 42, 18, 0.10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 196, 128, 0.38), transparent 44%),
+        radial-gradient(circle at 86% 18%, rgba(235, 134, 82, 0.22), transparent 40%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .lang-btn {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .lang-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 36px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 28px;
+    }
+    .app-icon {
+      width: 112px;
+      height: 112px;
+      border-radius: 26px;
+      box-shadow: 0 12px 26px rgba(64, 34, 12, 0.22);
+      flex-shrink: 0;
+      object-fit: cover;
+    }
+    .hero-copy {
+      flex: 1 1 320px;
+      min-width: 0;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent-dark);
+      background: rgba(217, 107, 39, 0.12);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 4vw, 34px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(180deg, #e57933 0%, #c85c1b 100%);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 12px 22px;
+      border-radius: 14px;
+      box-shadow: 0 8px 18px rgba(200, 92, 27, 0.28);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(200, 92, 27, 0.34);
+    }
+    .ghost {
+      display: inline-flex;
+      align-items: center;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 11px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.7);
+    }
+    .ghost:hover { background: #fff; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 20px;
+      box-shadow: 0 8px 22px rgba(72, 42, 18, 0.06);
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 16.5px;
+      line-height: 1.35;
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 34px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .links a:hover { color: var(--ink); text-decoration: underline; }
+    @media (max-width: 560px) {
+      .hero { padding: 26px 20px; }
+      .app-icon { width: 88px; height: 88px; border-radius: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar" aria-label="Language">
+      <button class="lang-btn" data-lang="zh" type="button">简体中文</button>
+      <button class="lang-btn" data-lang="en" type="button">English</button>
+      <button class="lang-btn" data-lang="ja" type="button">日本語</button>
+    </nav>
+
+    <section class="hero">
+      <img class="app-icon" src="icon.png" alt="Cliffside Express App Icon" width="112" height="112">
+      <div class="hero-copy">
+        <div class="badge" id="t-badge">iOS · 原生 3D Metal 物理平衡街机</div>
+        <h1 id="t-title">悬崖速递：高空栈道别翻车</h1>
+        <p class="lead" id="t-lead">推起摇摇晃晃的小推车，在万丈悬崖上的木质栈道一路狂飙！每局随机生成 5,000 米立体峡谷山道，护送越叠越高的嫩豆腐、猫篮与青花瓷，挑战你的极限平衡手感。</p>
+        <div class="actions">
+          <a class="cta" id="t-cta" href="https://apps.apple.com/app/id6840601369" target="_blank" rel="noopener">App Store 免费下载</a>
+          <a class="ghost" id="t-support" href="https://hileel.github.io/cliffside-express-docs/support.html" target="_blank" rel="noopener">技术支持</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Features">
+      <article class="card">
+        <h2 id="t-f1-h">每局随机 5,000m 高空栈道</h2>
+        <p id="t-f1-p">湿滑水洼、危险窄桥、单侧倾斜弯、螺旋爬升塔与双层 8 字立交随机组合，每次发车都是全新挑战。</p>
+      </article>
+      <article class="card">
+        <h2 id="t-f2-h">五大 3D 治愈峡谷风景</h2>
+        <p id="t-f2-p">清晨雾岚、丹霞暮色、仲夏夜竹、水墨云海、秋谷红枫，原生 Metal 引擎带来最高 120fps 丝滑画面。</p>
+      </article>
+      <article class="card">
+        <h2 id="t-f3-h">5 款奇趣易碎 3D 货物</h2>
+        <p id="t-f3-p">山道嫩豆腐、叠叠猫篮、游动金鱼缸、青花瓷高瓶与五层碗碟塔，随里程越叠越高（Lv.1 → Lv.6）。</p>
+      </article>
+      <article class="card">
+        <h2 id="t-f4-h">翻车拍立得 + Game Center</h2>
+        <p id="t-f4-p">自动抓拍坠崖爆笑瞬间生成纪念海报，支持 Apple Game Center 全球及好友最远距离排行榜。</p>
+      </article>
+    </section>
+
+    <footer>
+      <span id="t-copy">© 2026 Cliffside Express · Li Li</span>
+      <div class="links">
+        <a id="t-link-support" href="https://hileel.github.io/cliffside-express-docs/support.html" target="_blank" rel="noopener">技术支持 / Support</a>
+        <a id="t-link-privacy" href="https://hileel.github.io/cliffside-express-docs/privacy.html" target="_blank" rel="noopener">隐私政策 / Privacy Policy</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const I18N = {
+      zh: {
+        lang: "zh-Hans",
+        titleTag: "悬崖速递 - Cliffside Express: Don't Tip!",
+        badge: "iOS · 原生 3D Metal 物理平衡街机",
+        title: "悬崖速递：高空栈道别翻车",
+        lead: "推起摇摇晃晃的小推车，在万丈悬崖上的木质栈道一路狂飙！每局随机生成 5,000 米立体峡谷山道，护送越叠越高的嫩豆腐、猫篮与青花瓷，挑战你的极限平衡手感。",
+        cta: "App Store 免费下载",
+        support: "技术支持",
+        f1h: "每局随机 5,000m 高空栈道",
+        f1p: "湿滑水洼、危险窄桥、单侧倾斜弯、螺旋爬升塔与双层 8 字立交随机组合，每次发车都是全新挑战。",
+        f2h: "五大 3D 治愈峡谷风景",
+        f2p: "清晨雾岚、丹霞暮色、仲夏夜竹、水墨云海、秋谷红枫，原生 Metal 引擎带来最高 120fps 丝滑画面。",
+        f3h: "5 款奇趣易碎 3D 货物",
+        f3p: "山道嫩豆腐、叠叠猫篮、游动金鱼缸、青花瓷高瓶与五层碗碟塔，随里程越叠越高（Lv.1 → Lv.6）。",
+        f4h: "翻车拍立得 + Game Center",
+        f4p: "自动抓拍坠崖爆笑瞬间生成纪念海报，支持 Apple Game Center 全球及好友最远距离排行榜。"
+      },
+      en: {
+        lang: "en",
+        titleTag: "Cliffside Express: Don't Tip! — Official Site",
+        badge: "iOS · Native 3D Metal Physics Balance Arcade",
+        title: "Cliffside Express: Don't Tip!",
+        lead: "Push a teetering handcart across sky-high wooden cliffside plank roads and keep your fragile cargo from tumbling into the canyon! Conquer freshly randomized 5,000m 3D mountain courses every single run.",
+        cta: "Download on the App Store",
+        support: "Support",
+        f1h: "Randomized 5,000m Skyroads",
+        f1p: "Wet puddles, narrow bridges, banked curves, spiral climb towers, and figure-8 overpasses remixed on every run.",
+        f2h: "5 Handcrafted 3D Scenic Worlds",
+        f2p: "Morning Mist, Amber Sunset, Moonlit Bamboo, Ink Cloud Sea, and Autumn Canyon rendered smoothly on native Metal.",
+        f3h: "5 Sculpted Fragile 3D Cargos",
+        f3p: "Silken Tofu, Stacked Cat Basket, Swimming Goldfish Bowl, Ming Porcelain Vase, and Bowl Tower stacking up from Lv.1 to Lv.6.",
+        f4h: "Wipeout Polaroid & Game Center",
+        f4p: "Automatically snaps your exact wipeout moment as a shareable poster and tracks global records on Apple Game Center."
+      },
+      ja: {
+        lang: "ja",
+        titleTag: "懸崖速遞 - Cliffside Express: Don't Tip!",
+        badge: "iOS · ネイティブ 3D Metal 物理バランスゲーム",
+        title: "Cliffside Express: Don't Tip!",
+        lead: "断崖絶壁の木造桟道を手押し車で駆け抜け、壊れやすい荷物を落とさずに運ぶ 3D 物理バランスアクション！毎回ランダム生成される 5,000m の立体山道に挑戦しよう。",
+        cta: "App Store で無料ダウンロード",
+        support: "サポート",
+        f1h: "毎回ランダムな 5,000m コース",
+        f1p: "ぬかるみ、狭い橋、傾きカーブ、螺旋塔、二階建て 8 の字橋が毎プレイ変化します。",
+        f2h: "5 つの美しい 3D 渓谷ワールド",
+        f2p: "朝霧の松、夕焼け渓谷、月夜の竹林、水墨雲海、紅葉峡谷を Metal で滑らかに描画。",
+        f3h: "5 種類の精巧な 3D 荷物",
+        f3p: "絹豆腐、重なり猫かご、泳ぐ金魚鉢、青花磁器、5 段丼タワーが距離に応じて Lv.1→Lv.6 に積み上がります。",
+        f4h: "落下ポラロイド ＆ Game Center",
+        f4p: "落ちた瞬間を自動撮影して記念ポスターとしてシェア可能。Game Center で世界中のプレイヤーと競えます。"
+      }
+    };
+
+    function setLang(code) {
+      const t = I18N[code] || I18N.en;
+      document.documentElement.lang = t.lang;
+      document.title = t.titleTag;
+      document.getElementById("t-badge").textContent = t.badge;
+      document.getElementById("t-title").textContent = t.title;
+      document.getElementById("t-lead").textContent = t.lead;
+      document.getElementById("t-cta").textContent = t.cta;
+      document.getElementById("t-support").textContent = t.support;
+      document.getElementById("t-f1-h").textContent = t.f1h;
+      document.getElementById("t-f1-p").textContent = t.f1p;
+      document.getElementById("t-f2-h").textContent = t.f2h;
+      document.getElementById("t-f2-p").textContent = t.f2p;
+      document.getElementById("t-f3-h").textContent = t.f3h;
+      document.getElementById("t-f3-p").textContent = t.f3p;
+      document.getElementById("t-f4-h").textContent = t.f4h;
+      document.getElementById("t-f4-p").textContent = t.f4p;
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === code);
+      });
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => setLang(btn.dataset.lang));
+    });
+
+    const navLang = (navigator.language || "en").toLowerCase();
+    setLang(navLang.startsWith("zh") ? "zh" : navLang.startsWith("ja") ? "ja" : "en");
+  </script>
+</body>
+</html>
